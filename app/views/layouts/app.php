@@ -43,6 +43,8 @@ $nav = [
         <base href="<?= e($baseHref) ?>">
     <?php endif; ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Dark mode is supported: says so before the CSS arrives, to help avoid a white flash. -->
+    <meta name="color-scheme" content="light dark">
     <meta name="robots" content="noindex">
     <title><?= e($title ?? 'Dashboard') ?> · <?= e($appName) ?></title>
     <!-- The tab icon. Replace both files in public/ with your own. -->
