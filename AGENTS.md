@@ -39,7 +39,7 @@ Copy `public/dashboard.php` or `public/settings.php`:
 
 ## Helpers available
 
-`config('a.b')`, `e($v)`, `input($k, trim: false)`, `query($k)`, `redirect($to)`, `view()`, `partial()`, `abort($code, $msg)`, `flash($type, $msg)`, `db_one($sql, $params)`, `db_all()`, `db_run()`, `db_transaction(fn)`, `now_utc()`, `format_date()`, `auth_user()`, `auth_id()`, `require_auth()`, `csrf_field()`, `csrf_verify()`, `throttle_key()`, `throttle_too_many()`, `throttle_hit()`, `throttle_clear()`, `validate_email()`, `validate_name()`, `validate_password()`, `password_make()`, `mail_send($to, $subject, $body)`, `base_url()`, `field_error($errors, 'field')`, `field_attrs($errors, 'field')` (add the id of the field's hint as a third argument if it has one), `log_message()`.
+`config('a.b')`, `e($v)`, `input($k, trim: false)`, `query($k)`, `redirect($to)`, `view()`, `partial()`, `abort($code, $msg)`, `flash($type, $msg)`, `db_one($sql, $params)`, `db_all()`, `db_run()`, `db_transaction(fn)`, `now_utc()`, `format_date()`, `auth_user()`, `auth_id()`, `require_auth()`, `csrf_field()`, `csrf_verify()`, `throttle_key()`, `throttle_too_many()`, `throttle_hit()`, `throttle_clear()`, `validate_email()`, `validate_name()`, `validate_password()`, `password_make()`, `mail_send($to, $subject, $body)`, `base_url()`, `asset_url('assets/js/file.js')` (use it for every CSS and JavaScript link, so changes reach visitors straight away), `field_error($errors, 'field')`, `field_attrs($errors, 'field')` (add the id of the field's hint as a third argument if it has one), `log_message()`.
 
 Read the function in `app/lib/` before using it. Don't guess its signature.
 

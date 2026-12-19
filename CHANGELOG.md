@@ -8,6 +8,32 @@ How to read an entry:
 - **Files** lists every changed file. Files in `app/lib/` are replaced whole. For a file you own (`public/`, `app/views/`, `app/config.php`), the entry shows the lines before and after, so you can make the same edit by hand.
 - **Database** names any new migration. "None" means there's nothing to run.
 
+## 1.2.0 — 2026-12-19
+
+**Visitors see your CSS and JavaScript changes straight away.** Browsers keep these files for a week, so a change could take that long to reach returning visitors unless you remembered to add `?v=2` by hand. A new feature, so this release is optional. Not a security release.
+
+- The new `asset_url()` function adds a version number made from the file's contents, such as `app.css?v=44ffc19452`. It changes only when the file does, so unchanged files still come from the browser's cache.
+- Both layouts use it for `app.css` and `app.js`. You can use it for your own files too.
+
+**Before you update:** search your own code for `function asset_url`. If you already have a function with that name, rename yours first, or the whole app stops with a "Cannot redeclare" error.
+
+**Files:** `app/lib/helpers.php` (replace), `VERSION`, and the documentation. The layouts are yours, so edit them by hand, and only after replacing `helpers.php`: they need the new function. `public/.htaccess` has a comment change only. **Database:** none.
+
+In both `app/views/layouts/app.php` and `auth.php`:
+
+```php
+// before
+<link rel="stylesheet" href="assets/css/app.css">
+<script src="assets/js/app.js" defer></script>
+// after
+<link rel="stylesheet" href="<?= e(asset_url('assets/css/app.css')) ?>">
+<script src="<?= e(asset_url('assets/js/app.js')) ?>" defer></script>
+```
+
+If you added `?v=2` or similar to those lines, it goes: the version number is automatic now.
+
+**Optional: `AGENTS.md`.** Its helper list now includes `asset_url()`. Add it to yours so AI assistants use it.
+
 ## 1.1.0 — 2026-12-19
 
 **Trusted Types, a site icon, and dark mode declared sooner.** New features, so this release is optional. Not a security release.
