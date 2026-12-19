@@ -50,8 +50,9 @@ $nav = [
     <!-- The tab icon. Replace both files in public/ with your own. -->
     <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="assets/css/app.css">
-    <script src="assets/js/app.js" defer></script>
+    <!-- asset_url() adds a version number, so visitors get your changes straight away. -->
+    <link rel="stylesheet" href="<?= e(asset_url('assets/css/app.css')) ?>">
+    <script src="<?= e(asset_url('assets/js/app.js')) ?>" defer></script>
 </head>
 <body class="layout-app">
     <a class="skip-link" href="#main">Skip to content</a>

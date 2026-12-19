@@ -205,6 +205,8 @@ db_one('SELECT * FROM projects WHERE id = ? AND user_id = ?', [$id, auth_id()]);
 
 And one that keeps the Content-Security-Policy working: **no inline `<script>`, no `onclick=`, no `style=""`**. Put JavaScript in `public/assets/js/` and styles in `app.css`. The browser will refuse inline code by design. In JavaScript, build elements with `createElement()` and `textContent` instead of `innerHTML`: Trusted Types (`security.trusted_types` in `app/config.php`) makes the browser refuse that too.
 
+Link to your own CSS and JavaScript files with `asset_url()`, as the layouts do: `<?= e(asset_url('assets/js/reports.js')) ?>`. Browsers keep these files for a week, and the version number it adds means visitors still get your changes straight away.
+
 ---
 
 ## Going live — checklist

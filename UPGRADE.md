@@ -51,6 +51,12 @@ A security fix is published on GitHub and emailed to the VanillaSaaS update list
 
 ## Release notes for upgraders
 
+### 1.2.0
+
+Optional. First search your own code for `function asset_url`. If you have one, rename it, or the app stops with a "Cannot redeclare" error. Then replace `app/lib/helpers.php` and `VERSION`. No migration.
+
+Nothing changes until you edit two lines in each layout, shown in the changelog. Replace `helpers.php` before you edit the layouts, on the live site too: they need the new function.
+
 ### 1.1.0
 
 Optional. Replace `app/lib/http.php` and `VERSION`, and copy `public/favicon.svg` and `public/favicon.ico` in unless you have your own icon. No migration.
