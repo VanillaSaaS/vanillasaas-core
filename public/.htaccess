@@ -28,8 +28,8 @@ DirectoryIndex index.php
     Require all denied
 </FilesMatch>
 
-# Cache static assets for a week. If you change app.css / app.js, add
-# ?v=2 to the <link>/<script> URLs in the layouts to bust caches.
+# Cache static assets for a week. Link to them with asset_url() in your
+# templates, so visitors still get a changed file straight away.
 <IfModule mod_expires.c>
     ExpiresActive On
     ExpiresByType text/css "access plus 7 days"
