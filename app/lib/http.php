@@ -95,11 +95,18 @@ function http_send_security_headers(): void
     // <script>steal()</script> into a page, the browser refuses to run it,
     // because inline scripts aren't allowed. That's why this codebase has
     // ZERO inline <script> or style="" attributes — keep it that way.
-    header(
-        "Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; "
+    $csp = "default-src 'self'; script-src 'self'; style-src 'self'; "
         . "img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; "
-        . "frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
-    );
+        . "frame-ancestors 'none'; base-uri 'self'; object-src 'none'";
+
+    // Trusted Types: also refuse innerHTML = "text" and similar. Off unless
+    // app/config.php turns it on, so an app built before this setting existed
+    // keeps working after an update.
+    if (config('security.trusted_types', false)) {
+        $csp .= "; require-trusted-types-for 'script'";
+    }
+
+    header('Content-Security-Policy: ' . $csp);
 
     // Don't let the browser guess ("sniff") content types — stops a text file
     // being executed as a script.
