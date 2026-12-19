@@ -8,7 +8,7 @@ What each defence stops, where it lives in the code, and â€” just as important â
 |---|---|---|
 | Downloading the database, config or logs | Only `/public` is web-reachable. `app/`, `storage/`, `database/`, `bin/` sit outside it, each with a `Require all denied` `.htaccess` as a second layer. | Folder layout, `.htaccess` files |
 | SQL injection | Every query uses PDO prepared statements with `?` placeholders; emulated prepares are off. | `app/lib/db.php` |
-| Cross-site scripting (XSS) | All output escaped with `e()`. A strict Content-Security-Policy blocks inline scripts, so a missed escape still can't execute code. | `helpers.php`, `http.php` |
+| Cross-site scripting (XSS) | All output escaped with `e()`. A strict Content-Security-Policy blocks inline scripts, so a missed escape still can't execute code. With `security.trusted_types` on (the default in new downloads since 1.1.0), browsers that support it also refuse `innerHTML = "text"`. | `helpers.php`, `http.php` |
 | Cross-site request forgery (CSRF) | 256-bit per-session token on every POST form, compared in constant time; rotated at sign-in. `SameSite=Lax` cookies add a second layer. | `app/lib/csrf.php` |
 | Password cracking after a breach | Argon2id (bcrypt where Argon2 isn't compiled in). Hashes are upgraded automatically on next sign-in. | `app/lib/auth.php` |
 | Online password guessing | 5 failures per email+IP and 30 per IP per 15 minutes. Counters live in the database, so discarding cookies doesn't reset them. | `throttle.php`, `public/login.php` |
@@ -47,6 +47,7 @@ These are trade-offs, not oversights. Change them if your product needs to.
 - Scope every query to the signed-in user: `WHERE id = ? AND user_id = ?`. Missing this is the most common SaaS data leak.
 - New forms: `csrf_field()` in the form, `csrf_verify()` in the handler.
 - New output: `e()` every value. No inline JavaScript or `style=""` (the CSP will block them, which is the point).
+- New JavaScript: build elements with `createElement()` and `textContent`, never `innerHTML`.
 - File uploads: store outside `/public`, generate your own file names, check type by content, cap the size.
 - Anything sensitive (changing billing, deleting data): ask for the current password, as `settings.php` does.
 

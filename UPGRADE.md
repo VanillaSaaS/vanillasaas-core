@@ -51,6 +51,12 @@ A security fix is published on GitHub and emailed to the VanillaSaaS update list
 
 ## Release notes for upgraders
 
+### 1.1.0
+
+Optional. Replace `app/lib/http.php` and `VERSION`, and copy `public/favicon.svg` and `public/favicon.ico` in unless you have your own icon. No migration.
+
+Nothing changes for your visitors until you make the edits in the changelog. They're a few lines in `app/config.php` and the two layouts, and you can take them one at a time. Check your own JavaScript before you turn on `security.trusted_types`: the changelog lists what to search for.
+
 ### 1.0.3
 
 Replace `app/lib/helpers.php` and `VERSION`. No migration.

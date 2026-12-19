@@ -53,6 +53,8 @@ NON-NEGOTIABLE RULES
 - No inline <script>, no on*="" attributes, no style="" — the CSP blocks
   them. JavaScript goes in public/assets/js/, CSS in public/assets/css/app.css
   using the existing CSS variables and component classes.
+- No innerHTML, outerHTML or insertAdjacentHTML() in JavaScript. Use
+  createElement() and textContent.
 - Timestamps: generated in PHP with now_utc(), stored as 'Y-m-d H:i:s' UTC.
 - New user-owned tables: user_id with a foreign key ON DELETE CASCADE,
   written as a migration for BOTH drivers. SQLite applies it by itself on the
@@ -201,7 +203,8 @@ Review this code against the VanillaSaaS Core rules. List every place that:
 2. reads or writes user-owned rows without "AND user_id = ?"
 3. echoes a value without e()
 4. has a POST form without csrf_field() or a handler without csrf_verify()
-5. uses inline JavaScript, on*= attributes or style="" (CSP will block)
+5. uses inline JavaScript, on*= attributes or style="" (CSP will block),
+   or puts data into innerHTML
 6. adds a dependency, framework or build step
 7. edits a schema file, or writes a migration for one driver but not the other
 8. edits anything in app/lib/ or app/bootstrap.php instead of app/custom.php
