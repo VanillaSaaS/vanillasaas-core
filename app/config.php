@@ -118,6 +118,12 @@ return [
         // X-Forwarded-Proto and X-Forwarded-For. If you enable this without
         // such a proxy, attackers can spoof their IP and dodge rate limits.
         'trust_proxy' => false,
+
+        // Trusted Types: the browser refuses JavaScript that turns text into HTML
+        // (element.innerHTML = "..."), a common way for attackers to get code into
+        // a page. Use textContent or createElement() instead. Browsers without
+        // Trusted Types ignore this.
+        'trusted_types' => true,
     ],
 
     // -------------------------------------------------------------------------

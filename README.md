@@ -84,6 +84,7 @@ vanillasaas-core/
 │   ├── dashboard.php        signed-in home — copy this to add pages
 │   ├── settings.php         profile, password, delete account
 │   ├── 404.php              styled "page not found" for mistyped addresses
+│   ├── favicon.svg, .ico    the tab icon — replace both with your own
 │   └── assets/
 │       ├── css/app.css      the whole design system
 │       └── js/app.js        optional enhancements (app works without it)
@@ -202,7 +203,7 @@ db_one('SELECT * FROM projects WHERE id = ? AND user_id = ?', [$id, auth_id()]);
 2. Every SQL value goes through a `?` placeholder. Never build SQL with string concatenation.
 3. Every `<form method="post">` contains `<?= csrf_field() ?>`, and every POST handler calls `csrf_verify()`.
 
-And one that keeps the Content-Security-Policy working: **no inline `<script>`, no `onclick=`, no `style=""`**. Put JavaScript in `public/assets/js/` and styles in `app.css`. The browser will refuse inline code by design.
+And one that keeps the Content-Security-Policy working: **no inline `<script>`, no `onclick=`, no `style=""`**. Put JavaScript in `public/assets/js/` and styles in `app.css`. The browser will refuse inline code by design. In JavaScript, build elements with `createElement()` and `textContent` instead of `innerHTML`: Trusted Types (`security.trusted_types` in `app/config.php`) makes the browser refuse that too.
 
 ---
 
@@ -210,6 +211,7 @@ And one that keeps the Content-Security-Policy working: **no inline `<script>`, 
 
 - [ ] **Point the domain's document root at `/public`.** On cPanel: Domains → your domain → Document Root. If your host won't allow it, upload the whole project and rely on the root `.htaccess` (Apache only).
 - [ ] Set the app's name: `'app' => ['name' => ...]` and `'mail' => ['from_name' => ...]` in `app/config.php`. The default is "Your App".
+- [ ] Replace the tab icon: `public/favicon.svg` and `public/favicon.ico`.
 - [ ] Create `app/config.local.php` from `config.local.example.php` with:
   - `'env' => 'production'`
   - `'url' => 'https://your-domain.com'` (required: reset links are built from it)

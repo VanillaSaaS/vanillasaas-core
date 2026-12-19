@@ -8,6 +8,43 @@ How to read an entry:
 - **Files** lists every changed file. Files in `app/lib/` are replaced whole. For a file you own (`public/`, `app/views/`, `app/config.php`), the entry shows the lines before and after, so you can make the same edit by hand.
 - **Database** names any new migration. "None" means there's nothing to run.
 
+## 1.1.0 — 2026-12-19
+
+**Trusted Types, a site icon, and dark mode declared sooner.** New features, so this release is optional. Not a security release.
+
+- **Trusted Types setting.** With `security.trusted_types` on, the browser refuses JavaScript that turns text into HTML, such as `element.innerHTML = "..."`. That's a common way for attackers to get code into a page. It's on in new downloads. In an existing app it stays off until you add the setting, because it could stop scripts you've written.
+- **A site icon.** Browsers ask for `/favicon.ico` by themselves, and without one each request built a whole "Page not found" page.
+- **Dark mode is declared in the HTML**, before the CSS arrives, to help avoid a white flash.
+
+**Files:** `app/lib/http.php` (replace), `VERSION`, and the documentation. New: `public/favicon.svg` and `public/favicon.ico`. The edits below are in files you own, so make them by hand. Each one works without the others. **Database:** none.
+
+**1. Trusted Types (optional).** First search your own JavaScript for `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `srcdoc`, `DOMParser`, `eval`, and code that sets a script's `src` or text. Trusted Types blocks all of them. Core's own script uses none. Then add this to the `security` section of `app/config.php`, and click through your app with the browser's console open:
+
+```php
+        // Trusted Types: the browser refuses JavaScript that turns text into HTML
+        // (element.innerHTML = "..."), a common way for attackers to get code into
+        // a page. Use textContent or createElement() instead. Browsers without
+        // Trusted Types ignore this.
+        'trusted_types' => true,
+```
+
+If something breaks, set it to `false` while you fix the script.
+
+**2. Site icon.** Copy the two new files into `public/`, unless you have your own. In both `app/views/layouts/app.php` and `auth.php`, add this above the `<link rel="stylesheet"` line:
+
+```html
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+```
+
+**3. Dark mode.** In both layouts, add this below the `<meta name="viewport"` line. Skip it if you removed dark mode from `app.css`.
+
+```html
+    <meta name="color-scheme" content="light dark">
+```
+
+**4. Optional: `AGENTS.md`.** It now tells AI assistants not to put data into `innerHTML`. Copy that rule into yours, especially if you turn Trusted Types on.
+
 ## 1.0.3 — 2026-12-19
 
 **Accessibility fixes.** Not a security release. These make an app easier to use with a keyboard, a screen reader or low vision:

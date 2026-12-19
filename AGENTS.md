@@ -50,6 +50,7 @@ Read the function in `app/lib/` before using it. Don't guess its signature.
 - **Output:** every echoed value goes through `e()`.
 - **Forms:** every POST form contains `<?= csrf_field() ?>`; every POST handler calls `csrf_verify()`.
 - **No inline JavaScript or CSS:** no `<script>` blocks, no `onclick=""` or other `on*` attributes, no `style=""`. The Content-Security-Policy blocks them silently. JavaScript goes in `public/assets/js/`, CSS in `public/assets/css/app.css` using the existing variables and classes.
+- **Never put data into `innerHTML`**, `outerHTML` or `insertAdjacentHTML()`. Build elements with `createElement()` and set `textContent`. With `security.trusted_types` on in `app/config.php`, the browser refuses them.
 - **Dates:** generate with `now_utc()`, store as `Y-m-d H:i:s` in UTC.
 - **Database changes are migrations.** A new file in BOTH `database/migrations/sqlite/` and `database/migrations/mysql/`, same name, `app-NNN-description.sql`, numbered after the last one. User-owned tables get `user_id` with a foreign key `ON DELETE CASCADE`. Never edit a migration that has already run: write a new one.
   - SQLite applies new migration files by itself, on the next request that uses the database.
@@ -76,7 +77,7 @@ When asked to review code, or before calling a feature finished, check for and q
 2. reads or writes user-owned rows without `AND user_id = ?`
 3. echoes a value without `e()`
 4. has a POST form without `csrf_field()` or a handler without `csrf_verify()`
-5. uses inline JavaScript, `on*` attributes or `style=""`
+5. uses inline JavaScript, `on*` attributes or `style=""`, or puts data into `innerHTML`
 6. adds a dependency, framework or build step
 7. edits a schema file, edits a migration that has run, or writes a migration for one driver but not the other
 8. edits anything in `app/lib/` or `app/bootstrap.php`
