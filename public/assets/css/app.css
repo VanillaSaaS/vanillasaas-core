@@ -855,6 +855,9 @@ textarea[aria-invalid="true"] {
 .topbar-user-name {
   font-weight: 600;
   font-size: 0.9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .topbar-user-email {
@@ -889,6 +892,7 @@ textarea[aria-invalid="true"] {
 }
 .welcome h2 {
   font-size: 1.5rem;
+  overflow-wrap: anywhere; /* a long name with no spaces must not widen the page */
   margin-bottom: 0.2rem;
 }
 
@@ -935,9 +939,16 @@ textarea[aria-invalid="true"] {
   .sidebar-logout {
     margin: 0 0 0 auto;
   }
+  /* Icon only, but screen readers still need the words: hide them from view
+     instead of removing them with display: none. */
   .sidebar-logout .nav-link span {
-    display: none;
-  } /* icon only */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 
   .topbar {
     padding: 0.9rem 1rem;
