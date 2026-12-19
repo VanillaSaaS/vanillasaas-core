@@ -8,6 +8,7 @@
      1. "Show / Hide" buttons on password fields
      2. A confirmation prompt on forms marked data-confirm="Question?"
      3. Disabling submit buttons on forms marked data-once (no double posts)
+     4. Moving focus to the first field with an error
 
    It's loaded with <script defer> from our own domain, which our
    Content-Security-Policy allows. Inline <script> blocks would be refused —
@@ -31,14 +32,14 @@
     button.className = "password-toggle";
     button.textContent = "Show";
     button.setAttribute("aria-controls", input.id);
-    button.setAttribute("aria-pressed", "false");
+    // The label says what a click will do, so it needs no aria-pressed as well:
+    // together they read as "Hide password, pressed".
     button.setAttribute("aria-label", "Show password");
 
     button.addEventListener("click", () => {
       const showing = input.type === "text";
       input.type = showing ? "password" : "text";
       button.textContent = showing ? "Show" : "Hide";
-      button.setAttribute("aria-pressed", String(!showing));
       button.setAttribute("aria-label", showing ? "Show password" : "Hide password");
       input.focus();
     });
@@ -71,6 +72,13 @@
       }
     });
   });
+
+  /* ---------------------------------------------------------------------------
+     4. Start at the first mistake
+     ------------------------------------------------------------------------ */
+  // After a failed submit the page reloads. Put the cursor where the fix is
+  // needed; screen readers then read out the field and its error message.
+  document.querySelector('[aria-invalid="true"]')?.focus();
 
   // If the user comes BACK to this page with the browser's Back button, the
   // page may be restored from cache with buttons still "busy". Reset them.

@@ -30,9 +30,9 @@
             <label for="password">New password</label>
             <div class="password-wrap">
                 <input id="password" name="password" type="password" autocomplete="new-password" required autofocus
-                       minlength="<?= e($minLength) ?>"<?= field_attrs($errors, 'password') ?>>
+                       minlength="<?= e($minLength) ?>"<?= field_attrs($errors, 'password', 'password-hint') ?>>
             </div>
-            <p class="hint">At least <?= e($minLength) ?> characters.</p>
+            <p class="hint" id="password-hint">At least <?= e($minLength) ?> characters.</p>
             <?= field_error($errors, 'password') ?>
         </div>
 

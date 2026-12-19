@@ -36,9 +36,9 @@
         <label for="password">Password</label>
         <div class="password-wrap">
             <input id="password" name="password" type="password" autocomplete="new-password" required
-                   minlength="<?= e($minLength) ?>"<?= field_attrs($errors, 'password') ?>>
+                   minlength="<?= e($minLength) ?>"<?= field_attrs($errors, 'password', 'password-hint') ?>>
         </div>
-        <p class="hint">At least <?= e($minLength) ?> characters. A few random words is strong and easy to remember.</p>
+        <p class="hint" id="password-hint">At least <?= e($minLength) ?> characters. A few random words is strong and easy to remember.</p>
         <?= field_error($errors, 'password') ?>
     </div>
 
