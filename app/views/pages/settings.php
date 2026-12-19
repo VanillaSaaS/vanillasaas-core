@@ -80,9 +80,9 @@ $de = $errors['delete']   ?? [];
                 <label for="new_password">New password</label>
                 <div class="password-wrap">
                     <input id="new_password" name="new_password" type="password" autocomplete="new-password" required
-                           minlength="<?= e($minLength) ?>"<?= field_attrs($pw, 'new_password') ?>>
+                           minlength="<?= e($minLength) ?>"<?= field_attrs($pw, 'new_password', 'new_password-hint') ?>>
                 </div>
-                <p class="hint">At least <?= e($minLength) ?> characters.</p>
+                <p class="hint" id="new_password-hint">At least <?= e($minLength) ?> characters.</p>
                 <?= field_error($pw, 'new_password') ?>
             </div>
 

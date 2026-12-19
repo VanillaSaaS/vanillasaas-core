@@ -8,6 +8,123 @@ How to read an entry:
 - **Files** lists every changed file. Files in `app/lib/` are replaced whole. For a file you own (`public/`, `app/views/`, `app/config.php`), the entry shows the lines before and after, so you can make the same edit by hand.
 - **Database** names any new migration. "None" means there's nothing to run.
 
+## 1.0.3 — 2026-12-19
+
+**Accessibility fixes.** Not a security release. These make an app easier to use with a keyboard, a screen reader or low vision:
+
+- The Sign out button had no name for screen readers on screens 820px wide or less.
+- The focus ring and the edges of inputs were too faint (under the 3:1 minimum), and the focus ring disappeared in Windows high contrast mode. Inputs and secondary buttons now have visibly darker edges.
+- "Skip to content" on error pages opened the home page. Those pages have no menu to skip, so it's gone from them.
+- Password hints are linked to their fields, and the Show/Hide button no longer announces two states at once.
+- After a failed submit, the cursor goes to the first field with an error.
+- A long name with no spaces made the dashboard and settings pages scroll sideways.
+
+**Files:** `app/lib/helpers.php` (replace), `VERSION`, and the documentation. Everything below is in files you own, so make the edits by hand. Each numbered edit works without the others. **Database:** none.
+
+**1. Sign out button and long names.** In `public/assets/css/app.css`, inside `@media (max-width: 820px)`:
+
+```css
+  .sidebar-logout .nav-link span {
+    display: none;
+  } /* icon only */
+```
+
+becomes
+
+```css
+  /* Icon only, but screen readers still need the words: hide them from view
+     instead of removing them with display: none. */
+  .sidebar-logout .nav-link span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+```
+
+Add these lines to the existing `.topbar-user-name` and `.welcome h2` rules:
+
+```css
+.topbar-user-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.welcome h2 {
+  overflow-wrap: anywhere;
+}
+```
+
+**2. Focus ring and borders.** In `public/assets/css/app.css`. If you changed the colours to your own, keep yours for `--border-strong` but check it has at least 3:1 contrast with `--surface`.
+
+```css
+/* before, in the first :root */
+--border-strong: #cfd4df;
+--focus-ring: 0 0 0 3px rgb(79 70 229 / 0.35);
+/* after */
+--border-strong: #7d8698;
+--focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary);
+
+/* before, in the dark mode :root */
+--border-strong: #353e50;
+--focus-ring: 0 0 0 3px rgb(129 140 248 / 0.45);
+/* after: delete the --focus-ring line, it now follows dark mode by itself */
+--border-strong: #6b7690;
+
+/* before, in both :focus-visible and input:focus, select:focus, textarea:focus */
+outline: none;
+/* after */
+outline: 2px solid transparent;
+```
+
+In `@media (max-width: 820px)`, add `padding: 4px;` to `.sidebar-nav`, so the ring isn't cut off.
+
+**3. Skip link.** In `app/views/layouts/auth.php`:
+
+```php
+<a class="skip-link" href="#main">Skip to content</a>
+```
+
+becomes
+
+```php
+<?php if (empty($baseHref)): ?>
+    <a class="skip-link" href="#main">Skip to content</a>
+<?php endif; ?>
+```
+
+**4. Forms.** In `app/views/pages/register.php` and `reset-password.php`:
+
+```php
+// before
+field_attrs($errors, 'password')
+<p class="hint">
+// after
+field_attrs($errors, 'password', 'password-hint')
+<p class="hint" id="password-hint">
+```
+
+In `app/views/pages/settings.php`:
+
+```php
+// before
+field_attrs($pw, 'new_password')
+<p class="hint">
+// after
+field_attrs($pw, 'new_password', 'new_password-hint')
+<p class="hint" id="new_password-hint">
+```
+
+In `public/assets/js/app.js`, delete the two lines that start with `button.setAttribute("aria-pressed"`, and add this above the comment "If the user comes BACK to this page":
+
+```js
+document.querySelector('[aria-invalid="true"]')?.focus();
+```
+
+**5. Optional: `AGENTS.md`.** It now says AI assistants may run `npx modern-web-guidance` to look up current guidance, because that adds nothing to your app. To allow it in yours, copy the "Agent tooling is not a dependency" rule.
+
 ## 1.0.2 — 2026-10-11
 
 **Two Core apps on one computer no longer sign each other out.** Every Core app used the same session cookie name, `app_session`. Browsers keep cookies per host, not per folder, so two apps at `http://localhost/app-one/` and `http://localhost/app-two/` overwrote each other's cookie: signing in to one signed you out of the other, with no error to explain it. A live site rarely hits this, since it usually has a domain to itself. Anyone with more than one app on their own computer hits it straight away.

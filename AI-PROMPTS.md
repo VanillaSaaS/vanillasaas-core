@@ -42,7 +42,8 @@ now_utc(), format_date(), auth_user(), auth_id(), require_auth(),
 csrf_field(), csrf_verify(), throttle_key(), throttle_too_many(),
 throttle_hit(), throttle_clear(), validate_email(), validate_name(),
 validate_password(), password_make(), mail_send($to, $subject, $body),
-base_url(), field_error($errors, 'field'), field_attrs($errors, 'field').
+base_url(), field_error($errors, 'field'), field_attrs($errors, 'field'),
+field_attrs($errors, 'field', 'hint-id') when the field has a hint.
 
 NON-NEGOTIABLE RULES
 - SQL: always ? placeholders. Never interpolate variables into SQL.

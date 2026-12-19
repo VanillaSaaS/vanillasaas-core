@@ -295,12 +295,19 @@ function field_error(array $errors, string $field): string
     return '<p class="field-error" id="' . e($field) . '-error">' . e($errors[$field]) . '</p>';
 }
 
-/** Accessibility attributes for an input that may have an error. */
-function field_attrs(array $errors, string $field): string
+/**
+ * Accessibility attributes for an input that may have an error.
+ *
+ * If the field has a hint, give its id as the third argument and screen readers
+ * announce it too:  field_attrs($errors, 'password', 'password-hint')
+ */
+function field_attrs(array $errors, string $field, string $hintId = ''): string
 {
-    return empty($errors[$field])
-        ? ''
-        : ' aria-invalid="true" aria-describedby="' . e($field) . '-error"';
+    $invalid = !empty($errors[$field]);
+    $ids     = trim(($invalid ? $field . '-error ' : '') . $hintId);   // the error is read first
+
+    return ($invalid ? ' aria-invalid="true"' : '')
+        . ($ids !== '' ? ' aria-describedby="' . e($ids) . '"' : '');
 }
 
 /** First letter of a name, upper-cased, multibyte-safe ("élodie" → "É"). */

@@ -51,6 +51,14 @@ A security fix is published on GitHub and emailed to the VanillaSaaS update list
 
 ## Release notes for upgraders
 
+### 1.0.3
+
+Replace `app/lib/helpers.php` and `VERSION`. No migration.
+
+That alone changes nothing visible: the fixes are in files you own (`app.css`, `app.js`, one layout and three page templates). Make those edits by hand from the changelog. They're short, and you can take them one at a time. If you made your own pages with a `.hint` under a field, give the hint an `id` and pass it to `field_attrs()` as the third argument.
+
+Your visitors get the new CSS and JavaScript within a week, when their browser's saved copy expires. To make it immediate, add `?v=2` to the `app.css` and `app.js` addresses in both layouts.
+
 ### 1.0.2
 
 Replace `app/lib/session.php` and `VERSION`. No migration.

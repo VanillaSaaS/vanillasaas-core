@@ -31,7 +31,11 @@ $appName = (string) config('app.name');
     <script src="assets/js/app.js" defer></script>
 </head>
 <body class="layout-auth">
-    <a class="skip-link" href="#main">Skip to content</a>
+    <?php if (empty($baseHref)): ?>
+        <!-- Not on error pages: their <base> would send #main to the home page,
+             and there's no menu to skip. -->
+        <a class="skip-link" href="#main">Skip to content</a>
+    <?php endif; ?>
 
     <header class="auth-header">
         <a class="brand" href="index.php">
