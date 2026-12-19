@@ -45,6 +45,9 @@ $nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <title><?= e($title ?? 'Dashboard') ?> · <?= e($appName) ?></title>
+    <!-- The tab icon. Replace both files in public/ with your own. -->
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/css/app.css">
     <script src="assets/js/app.js" defer></script>
 </head>
