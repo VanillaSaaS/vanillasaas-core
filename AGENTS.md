@@ -39,7 +39,7 @@ Copy `public/dashboard.php` or `public/settings.php`:
 
 ## Helpers available
 
-`config('a.b')`, `e($v)`, `input($k, trim: false)`, `query($k)`, `redirect($to)`, `view()`, `partial()`, `abort($code, $msg)`, `flash($type, $msg)`, `db_one($sql, $params)`, `db_all()`, `db_run()`, `db_transaction(fn)`, `now_utc()`, `format_date()`, `auth_user()`, `auth_id()`, `require_auth()`, `csrf_field()`, `csrf_verify()`, `throttle_key()`, `throttle_too_many()`, `throttle_hit()`, `throttle_clear()`, `validate_email()`, `validate_name()`, `validate_password()`, `password_make()`, `mail_send($to, $subject, $body)`, `base_url()`, `field_error($errors, 'field')`, `field_attrs($errors, 'field')`, `log_message()`.
+`config('a.b')`, `e($v)`, `input($k, trim: false)`, `query($k)`, `redirect($to)`, `view()`, `partial()`, `abort($code, $msg)`, `flash($type, $msg)`, `db_one($sql, $params)`, `db_all()`, `db_run()`, `db_transaction(fn)`, `now_utc()`, `format_date()`, `auth_user()`, `auth_id()`, `require_auth()`, `csrf_field()`, `csrf_verify()`, `throttle_key()`, `throttle_too_many()`, `throttle_hit()`, `throttle_clear()`, `validate_email()`, `validate_name()`, `validate_password()`, `password_make()`, `mail_send($to, $subject, $body)`, `base_url()`, `field_error($errors, 'field')`, `field_attrs($errors, 'field')` (add the id of the field's hint as a third argument if it has one), `log_message()`.
 
 Read the function in `app/lib/` before using it. Don't guess its signature.
 
@@ -56,6 +56,7 @@ Read the function in `app/lib/` before using it. Don't guess its signature.
   - MySQL needs `php bin/install.php`, or the file imported in phpMyAdmin.
 - **New functions** go in `app/custom.php` or a file it requires, never in `app/lib/`. To change Core's behaviour, write a new function that wraps Core's. Code that must run on every request goes in `app_boot()` in `app/custom.php`.
 - **No dependencies:** no Composer packages, no npm, no frameworks, no CDN scripts. Use PHP's standard library (PDO, curl, hash, random_bytes, sodium) and browser-native JavaScript.
+- **Agent tooling is not a dependency.** Running `npx modern-web-guidance` to look up guidance is allowed: it adds nothing to the project (no package.json, no node_modules, no lockfile). It's optional and needs Node.js on the developer's computer. Ask before running it, like any command.
 - **Comments** follow the existing files: explain why, not just what.
 
 ## How to work
